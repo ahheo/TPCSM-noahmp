@@ -14,6 +14,9 @@ module WaterVarInTransferMod
   use NoahmpIOVarType, only : NoahmpIO_type
   use NoahmpVarType
   use PedoTransferSR2006Mod
+!>>>CL: for orgm
+  use PedoTransferSR2006RevMod
+!<<<CL
 
   implicit none
 
@@ -309,6 +312,22 @@ contains
        deallocate(SoilClay)
        deallocate(SoilOrg )
     endif
+
+!>>>CL: for OptSoilProperty == 5 (accouting for orgm)
+    if ( (noahmp%config%nmlist%OptSoilProperty == 5) .and. (.not. noahmp%config%domain%FlagUrban) ) then
+       if (.not. allocated(SoilSand)) allocate( SoilSand(1:NumSoilLayer) )
+       if (.not. allocated(SoilClay)) allocate( SoilClay(1:NumSoilLayer) )
+       if (.not. allocated(SoilOrg) ) allocate( SoilOrg (1:NumSoilLayer) )
+       SoilSand = 0.01 * NoahmpIO%soilcompdai(I,1:NumSoilLayer)
+       SoilClay = 0.01 * NoahmpIO%soilcompdai(I,(NumSoilLayer+1):(NumSoilLayer*2))
+       SoilOrg  = NoahmpIO%soilcompdai(I,(NumSoilLayer*2+1):(NumSoilLayer*3))
+       if (noahmp%config%nmlist%OptPedotransfer == 1) &
+          call PedoTransferSR2006Rev(NoahmpIO,noahmp,SoilSand,SoilClay,SoilOrg)
+       deallocate(SoilSand)
+       deallocate(SoilClay)
+       deallocate(SoilOrg )
+    endif
+!<<<CL
 
     end associate
 

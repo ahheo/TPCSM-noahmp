@@ -77,6 +77,13 @@ contains
        noahmp%config%nmlist%FlagSnicarAerosolReadTable  = NoahmpIO%SNICAR_AEROSOL_READTABLE
     endif
 
+!>>>CL: for FSNO
+    noahmp%config%nmlist%FlagSnowCoverTerrain           = NoahmpIO%FSNO_TER
+!<<<CL
+!>>>CL: for TvFRZ
+    noahmp%config%nmlist%FlagUseVirtualFRZ              = NoahmpIO%USE_TVFRZ
+!<<<CL
+
     ! config domain variable
     noahmp%config%domain%SurfaceType                 = 1
     noahmp%config%domain%NumSwRadBand                = NoahmpIO%NUMRAD

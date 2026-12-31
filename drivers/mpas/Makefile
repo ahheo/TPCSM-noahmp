@@ -39,6 +39,7 @@ NoahmpIOVarInitMod.o:       ../../utility/Machine.o NoahmpIOVarType.o
 NoahmpIOVarFinalizeMod.o:   ../../utility/Machine.o NoahmpIOVarType.o
 NoahmpReadTableMod.o:       ../../utility/Machine.o NoahmpIOVarType.o
 PedoTransferSR2006Mod.o:    ../../utility/Machine.o NoahmpIOVarType.o
+PedoTransferSR2006RevMod.o: ../../utility/Machine.o NoahmpIOVarType.o
 ConfigVarOutTransferMod.o:  ../../utility/Machine.o NoahmpIOVarType.o ../../src/NoahmpVarType.o
 ForcingVarOutTransferMod.o: ../../utility/Machine.o NoahmpIOVarType.o ../../src/NoahmpVarType.o
 EnergyVarOutTransferMod.o:  ../../utility/Machine.o NoahmpIOVarType.o ../../src/NoahmpVarType.o
@@ -48,7 +49,7 @@ ConfigVarInTransferMod.o:   ../../utility/Machine.o NoahmpIOVarType.o ../../src/
 ForcingVarInTransferMod.o:  ../../utility/Machine.o NoahmpIOVarType.o ../../src/NoahmpVarType.o
 EnergyVarInTransferMod.o:   ../../utility/Machine.o NoahmpIOVarType.o ../../src/NoahmpVarType.o
 BiochemVarInTransferMod.o:  ../../utility/Machine.o NoahmpIOVarType.o ../../src/NoahmpVarType.o
-WaterVarInTransferMod.o:    ../../utility/Machine.o NoahmpIOVarType.o ../../src/NoahmpVarType.o PedoTransferSR2006Mod.o
+WaterVarInTransferMod.o:    ../../utility/Machine.o NoahmpIOVarType.o ../../src/NoahmpVarType.o PedoTransferSR2006Mod.o PedoTransferSR2006RevMod.o
 NoahmpSnowInitMod.o:        ../../utility/Machine.o NoahmpIOVarType.o
 NoahmpInitMainMod.o:        ../../utility/Machine.o NoahmpIOVarType.o NoahmpSnowInitMod.o
 NoahmpDriverMainMod.o:      ../../utility/Machine.o ../../src/NoahmpVarType.o NoahmpIOVarType.o \

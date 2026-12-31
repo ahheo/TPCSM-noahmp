@@ -107,6 +107,13 @@ module NoahmpIOVarType
     real(kind=kind_noahmp), allocatable, dimension(:)      ::  MP_SNOW             ! snow precipitation entering land model [mm]       ! MB/AN : v3.7 
     real(kind=kind_noahmp), allocatable, dimension(:)      ::  MP_GRAUP            ! graupel precipitation entering land model [mm]    ! MB/AN : v3.7
     real(kind=kind_noahmp), allocatable, dimension(:)      ::  MP_HAIL             ! hail precipitation entering land model [mm]       ! MB/AN : v3.7 
+!>>>CL: for FSNO                                                                
+    logical                                                ::  FSNO_TER            ! with/without terrain effect on FSNO
+    real(kind=kind_noahmp), allocatable, dimension(:)      ::  VARSSO              ! var_sso for fsno [m2]
+!<<<CL                                                                          
+!>>>CL: for TvFRZ                                                               
+    logical                                                ::  USE_TVFRZ           ! activate to use virtual freeze point instead of const one
+!<<<CL
     
 #ifdef WRF_HYDRO
     real(kind=kind_noahmp), allocatable, dimension(:)      ::  infxsrt             ! surface infiltration
@@ -118,6 +125,9 @@ module NoahmpIOVarType
 
     ! Spatially varying fields (for now it is de-activated)
     real(kind=kind_noahmp), allocatable, dimension(:,:)    ::  soilcomp            ! Soil sand and clay content [fraction]
+!>>>CL: for orgm
+    real(kind=kind_noahmp), allocatable, dimension(:,:)    ::  soilcompdai         ! Soil sand and clay content [fraction]
+!<<<CL
     real(kind=kind_noahmp), allocatable, dimension(:)      ::  soilcl1             ! Soil texture class with depth
     real(kind=kind_noahmp), allocatable, dimension(:)      ::  soilcl2             ! Soil texture class with depth
     real(kind=kind_noahmp), allocatable, dimension(:)      ::  soilcl3             ! Soil texture class with depth

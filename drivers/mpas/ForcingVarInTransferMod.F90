@@ -91,6 +91,10 @@ contains
        endif
     endif
 
+!>>>CL: for FSNO
+    noahmp%forcing%VARSSO = NoahmpIO%VARSSO(I,J)
+!<<<CL
+
     end associate
  
   end subroutine ForcingVarInTransfer

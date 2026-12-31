@@ -68,6 +68,11 @@ contains
     if ( .not. allocated (NoahmpIO%MP_SNOW)   ) allocate ( NoahmpIO%MP_SNOW    (ITS:ITE         ) ) ! non-covective snow (subset of rainnc) [mm]
     if ( .not. allocated (NoahmpIO%MP_GRAUP)  ) allocate ( NoahmpIO%MP_GRAUP   (ITS:ITE         ) ) ! non-convective graupel (subset of rainnc) [mm]
     if ( .not. allocated (NoahmpIO%MP_HAIL)   ) allocate ( NoahmpIO%MP_HAIL    (ITS:ITE         ) ) ! non-convective hail (subset of rainnc) [mm]
+!>>>CL: for FSNO                                                                
+    if (NoahmpIO%FSNO_TER .eqv. .true. ) then                                   
+       if ( .not. allocated (NoahmpIO%VARSSO) ) allocate ( NoahmpIO%VARSSO     (ITS:ITE         ) ) ! var_sso for fsno [m2]
+    endif                                                                       
+!<<<CL
     if ( .not. allocated (NoahmpIO%SEAICE)    ) allocate ( NoahmpIO%SEAICE     (ITS:ITE         ) ) ! seaice fraction
     if ( .not. allocated (NoahmpIO%DZ8W)      ) allocate ( NoahmpIO%DZ8W       (ITS:ITE,KTS:KTE ) ) ! thickness of atmo layers [m]
     if ( .not. allocated (NoahmpIO%T_PHY)     ) allocate ( NoahmpIO%T_PHY      (ITS:ITE,KTS:KTE ) ) ! 3D atmospheric temperature valid at mid-levels [K]
@@ -120,6 +125,12 @@ contains
        if ( .not. allocated (NoahmpIO%TD_RADI)      ) allocate ( NoahmpIO%TD_RADI       (ITS:ITE        ) ) ! tile radius
        if ( .not. allocated (NoahmpIO%TD_SPAC)      ) allocate ( NoahmpIO%TD_SPAC       (ITS:ITE        ) ) ! tile spacing
     endif
+
+!>>>CL: for orgm                                                                
+    if ( NoahmpIO%IOPT_SOIL == 5 ) then                                         
+       if ( .not. allocated (NoahmpIO%soilcompdai)) allocate ( NoahmpIO%soilcompdai (ITS:ITE,1:3*NSOIL  ) ) ! Soil sand and clay content [fraction]   
+    endif                                                                       
+!<<<CL
 
     ! INOUT (with generic LSM equivalent) (as defined in WRF)
     if ( .not. allocated (NoahmpIO%TSK)      ) allocate ( NoahmpIO%TSK       (ITS:ITE        ) ) ! surface radiative temperature [K]
@@ -600,6 +611,9 @@ contains
     NoahmpIO%RAINBL          = undefined_real
     NoahmpIO%SNOWBL          = undefined_real
     NoahmpIO%SR              = undefined_real
+!>>>CL: for FSNO
+    NoahmpIO%VARSSO          = undefined_real
+!<<<CL
     NoahmpIO%RAINCV          = undefined_real
     NoahmpIO%RAINNCV         = undefined_real
     NoahmpIO%RAINSHV         = undefined_real
@@ -908,6 +922,12 @@ contains
        NoahmpIO%SOILCL4      = undefined_real
        NoahmpIO%SOILCOMP     = undefined_real
     endif
+
+!>>>CL:
+    if ( NoahmpIO%IOPT_SOIL == 5 ) then
+       NoahmpIO%SOILCOMPDAI  = undefined_real
+    endif
+!<<<CL
 
     !--- For WRF, this is not needed, so deactivated here
     if (0 == 1) then
